@@ -15,6 +15,7 @@ from consul_awx import (
     get_node_meta_types,
     main,
     get_node_meta_filters,
+    get_node_vars
 )
 
 NODE = {
@@ -330,3 +331,17 @@ def test_get_node_meta_filters_configfile():
         fp.seek(0)
         path = fp.name
         assert get_node_meta_filters(path) == ["test"]
+
+
+def test_get_node_vars_sanitized_keys():
+    node = {
+        "TaggedAddresses": {"lan": "10.0.0.1"},
+        "Datacenter": "dc1",
+        "Meta": {
+            "server-type": "nginx",
+        },
+    }
+
+    host_vars = get_node_vars(node, "lan", node_meta_types={"typed-meta": "str"})
+    assert "server-type" not in host_vars.keys()
+    assert "server_type" in host_vars.keys()

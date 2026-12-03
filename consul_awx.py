@@ -195,17 +195,18 @@ def get_node_vars(node, tagged_address, node_meta_types=None):
             continue
         v = v.strip()
 
+        s_k = sanitize(k)
         if not (node_meta_types and k in node_meta_types):
             if v.isdigit():
-                node_vars[k] = int(v)
+                node_vars[s_k] = int(v)
             elif v.lower() == "true":
-                node_vars[k] = True
+                node_vars[s_k] = True
             elif v.lower() == "false":
-                node_vars[k] = False
+                node_vars[s_k] = False
             else:
-                node_vars[k] = v
+                node_vars[s_k] = v
         else:
-            node_vars[k] = v
+            node_vars[s_k] = v
 
     return node_vars
 
